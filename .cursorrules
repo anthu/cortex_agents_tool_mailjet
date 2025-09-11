@@ -1,0 +1,122 @@
+# Cortex Agent Tool - Mailjet Email Integration
+
+## Project Overview
+This project implements a custom Snowflake Intelligence tool for sending emails via Mailjet API. The tool enables Snowflake Intelligence agents to send professional emails, notifications, alerts, and automated communications directly from Snowflake workflows.
+
+## Core Technologies & Standards
+- **Snowflake**: Stored procedures using Python 3.11 runtime
+- **Mailjet API**: Professional email service integration
+- **Snowflake Intelligence**: Custom tool integration
+- **Python**: mailjet-rest, snowflake-snowpark-python packages
+- **Security**: Snowflake Secrets management, External Access Integrations
+
+## Architecture Principles
+- **Security First**: All API credentials stored in Snowflake Secrets
+- **Error Resilience**: Comprehensive error handling and validation
+- **Performance Optimized**: Response size limits and efficient processing
+- **Compliance Ready**: Email validation, consent management, audit trails
+- **Intelligence Compatible**: 16KB response limit, structured JSON returns
+
+## Development Guidelines
+
+### Code Standards
+- Use Python 3.11 compatible syntax and libraries
+- Implement comprehensive input validation (email formats, required fields)
+- Include detailed telemetry and span tracking for monitoring
+- Follow Snowflake stored procedure best practices
+- Maintain structured JSON response formats
+
+### Security Requirements
+- **NEVER** hardcode API keys or credentials in code
+- Use Snowflake Secrets for all sensitive configuration
+- Implement proper External Access Integration setup
+- Validate all email addresses and content before processing
+- Include security considerations in documentation
+
+### Email Best Practices
+- Support both HTML and plain text content formats
+- Implement proper email validation (format, not existence)
+- Handle multiple recipients (To, CC, BCC) appropriately
+- Provide clear error messages for delivery issues
+- Include delivery status and tracking information
+
+### Documentation Standards
+- Provide comprehensive setup instructions with SQL scripts
+- Include parameter descriptions with examples and best practices
+- Document error conditions and troubleshooting steps
+- Explain security considerations and compliance requirements
+- Provide usage examples for common scenarios
+
+### Testing & Validation
+- Include test procedures in setup scripts
+- Validate email format and required parameters
+- Test error handling for various failure scenarios
+- Verify integration with Snowflake Intelligence
+- Document testing procedures and expected outcomes
+
+## File Structure Requirements
+```
+/
+├── setup.sql                 # Complete Snowflake setup script
+├── README.md                 # Comprehensive project documentation
+├── function_documentation.md # Detailed function reference for agents
+└── .cursorrules             # This file - project guidelines
+```
+
+## Specific Implementation Rules
+
+### Snowflake Stored Procedure
+- Use LANGUAGE PYTHON with RUNTIME_VERSION = '3.11'
+- Include all required packages in PACKAGES clause
+- Implement SECRETS clause for credential mapping
+- Use External Access Integration for API connectivity
+- Include comprehensive error handling and telemetry
+
+### Email Functionality
+- Validate email formats using regex patterns
+- Support multiple content types (HTML/text)
+- Handle multiple recipients with proper parsing
+- Implement response size optimization for Snowflake limits
+- Provide detailed delivery status information
+
+### API Integration
+- Use mailjet-rest Python client for API communication
+- Implement proper authentication using Snowflake secrets
+- Handle API rate limits and error responses
+- Include retry logic for transient failures
+- Optimize API calls for performance
+
+### Response Format
+- Return structured JSON with consistent schema
+- Include success/error status indicators
+- Provide detailed error messages for troubleshooting
+- Limit response size to 16KB for Snowflake Intelligence
+- Include relevant metadata (message IDs, timestamps)
+
+## Quality Assurance
+- All code must include proper error handling
+- Functions must validate inputs before processing
+- Documentation must be complete and accurate
+- Security considerations must be addressed
+- Performance implications must be considered
+
+## Compliance & Ethics
+- Ensure email sending complies with applicable regulations (GDPR, CAN-SPAM)
+- Implement proper consent validation mechanisms
+- Provide clear unsubscribe and privacy information
+- Maintain audit trails for email communications
+- Respect recipient privacy and preferences
+
+## Maintenance Guidelines
+- Keep dependencies updated and secure
+- Monitor API usage and limits
+- Regularly review and update documentation
+- Test functionality with Snowflake updates
+- Maintain backward compatibility when possible
+
+## Integration Notes
+- Designed for Snowflake Intelligence custom tool integration
+- Compatible with agent orchestration and automation
+- Supports natural language interaction through agents
+- Optimized for real-time email sending scenarios
+- Includes comprehensive monitoring and logging capabilities
