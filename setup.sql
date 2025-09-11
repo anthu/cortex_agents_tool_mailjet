@@ -65,10 +65,10 @@ GRANT USAGE ON INTEGRATION MAILJET_ACCESS_INTEGRATION TO ROLE IDENTIFIER($SNOWFL
 -- Note: The procedure includes a SECRETS clause that maps credentials to Mailjet secrets
 CREATE OR REPLACE PROCEDURE MAILJET_SEND_EMAIL(
     TO_EMAIL STRING,
-    TO_NAME STRING DEFAULT '',
     FROM_EMAIL STRING,
-    FROM_NAME STRING DEFAULT '',
     SUBJECT STRING,
+    TO_NAME STRING DEFAULT '',
+    FROM_NAME STRING DEFAULT '',
     TEXT_CONTENT STRING DEFAULT '',
     HTML_CONTENT STRING DEFAULT '',
     CC_EMAILS STRING DEFAULT '',
@@ -92,16 +92,16 @@ from snowflake import telemetry
 from opentelemetry import trace
 import re
 
-def send_email(to_email, to_name='', from_email='', from_name='', subject='', text_content='', html_content='', cc_emails='', bcc_emails=''):
+def send_email(to_email, from_email, subject, to_name='', from_name='', text_content='', html_content='', cc_emails='', bcc_emails=''):
     """
     Sends email using Mailjet API with comprehensive error handling and tracking.
     
     Args:
         to_email (str): Primary recipient email address (required)
-        to_name (str): Name of primary recipient (optional)
         from_email (str): Sender email address (required)
-        from_name (str): Name of sender (optional)
         subject (str): Email subject line (required)
+        to_name (str): Name of primary recipient (optional)
+        from_name (str): Name of sender (optional)
         text_content (str): Plain text email content (optional if html_content provided)
         html_content (str): HTML email content (optional if text_content provided)
         cc_emails (str): Comma-separated CC email addresses (optional)
@@ -323,10 +323,10 @@ GRANT USAGE ON PROCEDURE SNOWFLAKE_INTELLIGENCE.TOOLS.MAILJET_SEND_EMAIL(STRING,
 USE ROLE IDENTIFIER($SNOWFLAKE_INTELLIGENCE_ROLE);
 CALL SNOWFLAKE_INTELLIGENCE.TOOLS.MAILJET_SEND_EMAIL(
     'test@example.com',
-    'Test Recipient',
     'noreply@yourcompany.com',
-    'Snowflake Intelligence',
     'Test Email from Snowflake',
+    'Test Recipient',
+    'Snowflake Intelligence',
     'This is a test email sent from Snowflake Intelligence using the Mailjet custom tool.',
     '<h1>Test Email</h1><p>This is a <strong>test email</strong> sent from Snowflake Intelligence using the Mailjet custom tool.</p>'
 )

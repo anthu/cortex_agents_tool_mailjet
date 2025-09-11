@@ -162,10 +162,10 @@ Set to empty string ('') if no BCC recipients are needed.
 ```sql
 CALL MAILJET_SEND_EMAIL(
     'customer@example.com',
-    'John Smith',
     'noreply@company.com',
-    'Company Notifications',
     'Your Order Has Been Shipped',
+    'John Smith',
+    'Company Notifications',
     'Dear John, your order #12345 has been shipped and will arrive within 2-3 business days.',
     '<h2>Order Shipped!</h2><p>Dear John,</p><p>Your order <strong>#12345</strong> has been shipped and will arrive within 2-3 business days.</p>'
 );
@@ -175,10 +175,10 @@ CALL MAILJET_SEND_EMAIL(
 ```sql
 CALL MAILJET_SEND_EMAIL(
     TO_EMAIL => 'admin@company.com',
-    TO_NAME => 'System Administrator',
     FROM_EMAIL => 'alerts@company.com',
-    FROM_NAME => 'System Monitor',
     SUBJECT => 'ALERT: High CPU Usage Detected',
+    TO_NAME => 'System Administrator',
+    FROM_NAME => 'System Monitor',
     TEXT_CONTENT => 'High CPU usage detected on server cluster. Immediate attention required.',
     HTML_CONTENT => '<h1>🚨 ALERT</h1><p><strong>High CPU usage</strong> detected on server cluster.<br>Immediate attention required.</p>',
     CC_EMAILS => 'devops@company.com,manager@company.com'
@@ -189,10 +189,10 @@ CALL MAILJET_SEND_EMAIL(
 ```sql
 CALL MAILJET_SEND_EMAIL(
     TO_EMAIL => 'stakeholder@company.com',
-    TO_NAME => 'Business Stakeholder',
     FROM_EMAIL => 'reports@company.com',
-    FROM_NAME => 'Automated Reports',
     SUBJECT => 'Weekly Sales Report - ' || CURRENT_DATE(),
+    TO_NAME => 'Business Stakeholder',
+    FROM_NAME => 'Automated Reports',
     HTML_CONTENT => '<h1>Weekly Sales Report</h1><p>Please find your weekly sales summary attached.</p><table><tr><th>Metric</th><th>Value</th></tr><tr><td>Total Sales</td><td>$45,230</td></tr></table>',
     BCC_EMAILS => 'archive@company.com'
 );
@@ -202,10 +202,10 @@ CALL MAILJET_SEND_EMAIL(
 ```sql
 CALL MAILJET_SEND_EMAIL(
     TO_EMAIL => 'newcustomer@email.com',
-    TO_NAME => 'New Customer',
     FROM_EMAIL => 'welcome@company.com',
-    FROM_NAME => 'Welcome Team',
     SUBJECT => 'Welcome to Our Platform!',
+    TO_NAME => 'New Customer',
+    FROM_NAME => 'Welcome Team',
     TEXT_CONTENT => 'Welcome! We are excited to have you on board. Get started by logging into your account.',
     HTML_CONTENT => '<div style="font-family: Arial;"><h1>Welcome!</h1><p>We are <strong>excited</strong> to have you on board.</p><a href="https://app.company.com/login" style="background: #007cba; color: white; padding: 10px 20px; text-decoration: none;">Get Started</a></div>'
 );

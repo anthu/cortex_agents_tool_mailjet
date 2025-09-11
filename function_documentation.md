@@ -7,10 +7,10 @@
 ```sql
 MAILJET_SEND_EMAIL(
     TO_EMAIL STRING,
-    TO_NAME STRING DEFAULT '',
     FROM_EMAIL STRING,
-    FROM_NAME STRING DEFAULT '',
     SUBJECT STRING,
+    TO_NAME STRING DEFAULT '',
+    FROM_NAME STRING DEFAULT '',
     TEXT_CONTENT STRING DEFAULT '',
     HTML_CONTENT STRING DEFAULT '',
     CC_EMAILS STRING DEFAULT '',
@@ -147,10 +147,10 @@ Returns a JSON string with the following structure:
 ```sql
 CALL MAILJET_SEND_EMAIL(
     'customer@example.com',
-    'John Smith',
     'noreply@company.com',
-    'Company Notifications',
     'Order Confirmation #12345',
+    'John Smith',
+    'Company Notifications',
     'Thank you for your order. Your order #12345 has been confirmed.',
     '<h2>Order Confirmed!</h2><p>Thank you for your order.</p><p>Order #<strong>12345</strong> has been confirmed.</p>'
 );
@@ -160,10 +160,10 @@ CALL MAILJET_SEND_EMAIL(
 ```sql
 CALL MAILJET_SEND_EMAIL(
     TO_EMAIL => 'admin@company.com',
-    TO_NAME => 'System Administrator',
     FROM_EMAIL => 'alerts@company.com',
-    FROM_NAME => 'System Monitor',
     SUBJECT => 'CRITICAL: Database Connection Issue',
+    TO_NAME => 'System Administrator',
+    FROM_NAME => 'System Monitor',
     TEXT_CONTENT => 'Database connection failure detected. Immediate attention required.',
     HTML_CONTENT => '<h1 style="color: red;">🚨 CRITICAL ALERT</h1><p><strong>Database connection failure</strong> detected.<br>Immediate attention required.</p>',
     CC_EMAILS => 'devops@company.com,manager@company.com'
@@ -174,10 +174,10 @@ CALL MAILJET_SEND_EMAIL(
 ```sql
 CALL MAILJET_SEND_EMAIL(
     TO_EMAIL => 'stakeholder@company.com',
-    TO_NAME => 'Business Stakeholder',
     FROM_EMAIL => 'reports@company.com',
-    FROM_NAME => 'Automated Reports',
     SUBJECT => 'Daily Sales Report - ' || CURRENT_DATE(),
+    TO_NAME => 'Business Stakeholder',
+    FROM_NAME => 'Automated Reports',
     HTML_CONTENT => '<h1>Daily Sales Report</h1><table border="1"><tr><th>Metric</th><th>Value</th></tr><tr><td>Total Sales</td><td>$12,450</td></tr><tr><td>Orders</td><td>87</td></tr></table>',
     BCC_EMAILS => 'archive@company.com,compliance@company.com'
 );
@@ -187,10 +187,10 @@ CALL MAILJET_SEND_EMAIL(
 ```sql
 CALL MAILJET_SEND_EMAIL(
     TO_EMAIL => 'newuser@email.com',
-    TO_NAME => 'New User',
     FROM_EMAIL => 'welcome@company.com',
-    FROM_NAME => 'Welcome Team',
     SUBJECT => 'Welcome to Our Platform!',
+    TO_NAME => 'New User',
+    FROM_NAME => 'Welcome Team',
     TEXT_CONTENT => 'Welcome! We are excited to have you join our platform. Click the link to get started: https://app.company.com/onboarding',
     HTML_CONTENT => '<div style="font-family: Arial, sans-serif; max-width: 600px;"><h1 style="color: #007cba;">Welcome!</h1><p>We are <strong>excited</strong> to have you join our platform.</p><a href="https://app.company.com/onboarding" style="background: #007cba; color: white; padding: 12px 24px; text-decoration: none; border-radius: 4px;">Get Started</a></div>'
 );
@@ -201,8 +201,8 @@ CALL MAILJET_SEND_EMAIL(
 CALL MAILJET_SEND_EMAIL(
     TO_EMAIL => 'data-team@company.com',
     FROM_EMAIL => 'data-monitor@company.com',
-    FROM_NAME => 'Data Quality Monitor',
     SUBJECT => 'Data Quality Issue Detected',
+    FROM_NAME => 'Data Quality Monitor',
     TEXT_CONTENT => 'Data quality check failed for table SALES_DATA. Missing records detected for the last 2 hours.',
     HTML_CONTENT => '<h2>⚠️ Data Quality Alert</h2><p><strong>Data quality check failed</strong> for table <code>SALES_DATA</code>.</p><p>Missing records detected for the last 2 hours.</p><p>Please investigate immediately.</p>'
 );
