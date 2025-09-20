@@ -4,7 +4,7 @@ This repository contains a custom tool implementation for Snowflake Intelligence
 
 ## Overview
 
-The Mailjet Email custom tool allows Snowflake Intelligence agents to send emails directly from within Snowflake workflows. This extends the agent's capabilities to include external communication, making it perfect for notifications, alerts, reports, and automated customer communications.
+The Mailjet Email custom tool allows Snowflake Intelligence agents to send emails directly from within Snowflake workflows. This extends the agent's capabilities to include external communication, enabling notifications, alerts, reports, and automated customer communications.
 
 ## Features
 
@@ -68,7 +68,7 @@ Review and update the following variables at the top of setup.sql:
 ```
 MAILJET_SEND_EMAIL is an advanced email sending function that enables professional email communications directly from Snowflake Intelligence. Use this function to send notifications, alerts, reports, and automated communications via email.
 
-The function provides comprehensive email capabilities including HTML/text content, multiple recipients, and delivery tracking. It is ideal for:
+The function provides comprehensive email capabilities including HTML/text content, multiple recipients, and delivery tracking. It is designed for:
 - Sending automated notifications and alerts
 - Delivering reports and data summaries via email
 - Customer communications and follow-ups
@@ -180,7 +180,7 @@ CALL MAILJET_SEND_EMAIL(
     TO_NAME => 'System Administrator',
     FROM_NAME => 'System Monitor',
     TEXT_CONTENT => 'High CPU usage detected on server cluster. Immediate attention required.',
-    HTML_CONTENT => '<h1>🚨 ALERT</h1><p><strong>High CPU usage</strong> detected on server cluster.<br>Immediate attention required.</p>',
+    HTML_CONTENT => '<h1>ALERT</h1><p><strong>High CPU usage</strong> detected on server cluster.<br>Immediate attention required.</p>',
     CC_EMAILS => 'devops@company.com,manager@company.com'
 );
 ```
